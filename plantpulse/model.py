@@ -1,6 +1,6 @@
-import joblib
 from pathlib import Path
 
+import joblib
 from sklearn.ensemble import IsolationForest
 
 from .features import build_features
