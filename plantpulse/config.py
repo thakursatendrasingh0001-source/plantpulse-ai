@@ -1,5 +1,5 @@
-from pathlib import Path
 import os
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL_PATH = Path(os.getenv("PLANTPULSE_MODEL_PATH", ROOT / "models" / "isolation_forest.joblib"))
