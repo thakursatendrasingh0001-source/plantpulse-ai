@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -16,7 +16,7 @@ class TelemetryIn(BaseModel):
         }
     )
     machine_id: str = Field(min_length=2, max_length=40)
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(UTC))
     temperature_c: float = Field(ge=-20, le=250)
     vibration_mm_s: float = Field(ge=0, le=100)
     current_a: float = Field(ge=0, le=1000)
